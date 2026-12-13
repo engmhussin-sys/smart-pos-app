@@ -1,0 +1,4 @@
+OCR models: PaddleOCR PP-OCRv5_mobile_det and arabic_PP-OCRv5_mobile_rec (ONNX),
+by PaddlePaddle, Apache License 2.0.
+https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx
+https://huggingface.co/PaddlePaddle/arabic_PP-OCRv5_mobile_rec_onnx

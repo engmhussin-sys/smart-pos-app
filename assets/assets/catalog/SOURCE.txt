@@ -1,0 +1,5 @@
+eg_products.tsv.gz: product data from Open Food Facts (https://world.openfoodfacts.org),
+available under the Open Database License (ODbL) 1.0 - https://opendatacommons.org/licenses/odbl/1-0/
+Source: the full CSV export (static.openfoodfacts.org/data, 2026-12-12) filtered to products
+sold in Egypt or with Egyptian 622 barcodes, supermarket items only, plus API pages for Arabic names.
+Built with tools/extract_off_csv.py and tools/build_catalog.py.
