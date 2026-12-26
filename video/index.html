@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كاشير ذكي: شرح التطبيق</title>
+<meta name="description" content="عرض متحرك يشرح كل مميزات كاشير ذكي: البيع بالكاميرا، الآجل، المخزون، التقارير، والفروع.">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="كاشير ذكي: محلك كله على موبايلك">
+<meta property="og:description" content="شوف التطبيق شغال في 3 دقايق ونص: بيع بالكاميرا، آجل، مخزون، تقارير وفروع.">
+<meta property="og:url" content="https://engmhussin-sys.github.io/smart-pos-app/video/">
+<meta property="og:image" content="https://engmhussin-sys.github.io/smart-pos-app/video/cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(fonts/IBMPlexSansArabic-Medium.ttf)}
+@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(fonts/IBMPlexSansArabic-Bold.ttf)}
+:root{color-scheme:light;--y:#FFFC00;--k:#111}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--k);font:500 17px/1.7 Plex,Tahoma,sans-serif;overflow-x:clip}
+button,a.b{font:inherit;font-weight:700;color:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid #0EADFF;outline-offset:3px}
+/* the film */
+#film{--fg:#111;height:100vh;height:100svh;min-height:560px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--bg,#FFFC00);color:var(--fg);transition:background-color .6s,color .4s;position:relative;overflow:hidden;user-select:none}
+#top{display:flex;gap:4px;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
+#top button{flex:1;height:26px;background:none;padding:11px 0}
+#top i{display:block;height:4px;border-radius:4px;background:color-mix(in srgb,var(--fg) 25%,transparent);overflow:hidden}
+#top b{display:block;height:100%;width:0;background:var(--fg)}
+#mid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:4vw;padding:1vh max(6vw,16px);max-width:1280px;width:100%;margin:auto;height:100%}
+#say h2{font-size:clamp(30px,4.6vw,64px);line-height:1.25;margin:0 0 .4em;font-weight:700;text-wrap:balance}
+#say .n{font-weight:700;opacity:.75;margin:0 0 8px}
+#cap{font-size:clamp(18px,1.9vw,27px);line-height:1.65;margin:0;min-height:5em;max-width:32em}
+.in{animation:in .5s both cubic-bezier(.2,.8,.2,1)}@keyframes in{from{opacity:0;transform:translateY(18px)}}
+#ph{height:100%;max-height:760px;aspect-ratio:410/820;margin:auto;position:relative;border-radius:9% / 4.5%;background:#111;padding:min(1.2vh,10px);box-shadow:0 24px 50px rgb(0 0 0/.28),0 0 0 2px rgb(255 255 255/.25)}
+#scr{height:100%;border-radius:7.5% / 3.8%;overflow:hidden;position:relative;background:#fff}
+#scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.04);transition:opacity .45s,transform .7s}
+#scr img.on{opacity:1;transform:none}
+#scr img.paper{object-fit:contain;object-position:center;background:#444;padding:4%}
+#tap{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:rgb(14 173 255/.35);border:3px solid #0EADFF;opacity:0;pointer-events:none;transition:left .6s,top .6s,opacity .3s}
+#tap.on{opacity:1;animation:tap 1.5s infinite}@keyframes tap{50%{transform:translate(-50%,-50%) scale(.72);background:rgb(14 173 255/.6)}}
+#bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px max(14px,env(safe-area-inset-bottom))}
+#bar button{height:50px;min-width:50px;border-radius:50px;background:color-mix(in srgb,var(--fg) 12%,transparent);display:grid;place-items:center;padding:0 14px}
+#bar #play{background:var(--fg);color:var(--bg);width:64px;height:64px;padding:0}
+#bar svg{width:24px;height:24px;fill:currentColor}
+#snd{grid-auto-flow:column;gap:8px}
+#start{position:absolute;inset:0;z-index:5;background:var(--y);color:#111;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:4vw;padding:24px max(6vw,18px)}
+#start>div{max-width:620px;justify-self:end;width:100%}
+#start h1{font-size:clamp(38px,6.2vw,84px);line-height:1.15;margin:14px 0;text-wrap:balance}
+#start p{font-size:clamp(17px,1.8vw,24px);margin:0 0 24px;max-width:28em}
+#start .logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:22px}.logo img{width:52px;border-radius:13px}
+#start .pic{align-self:end;justify-self:start;height:min(86%,740px);aspect-ratio:410/780;overflow:hidden;background:#111;border-radius:40px 40px 0 0;padding:10px 10px 0;margin-bottom:-24px}
+#start .pic img{width:100%;height:auto;border-radius:31px 31px 0 0;display:block}
+.go{display:inline-flex;align-items:center;gap:12px;background:#111!important;color:#fff!important;border-radius:60px;min-height:62px;padding:0 30px;font-size:20px}.go svg{width:22px;fill:var(--y)}
+#start .q{background:none;text-decoration:underline;text-underline-offset:5px;min-height:48px;padding:0 14px}
+[hidden]{display:none!important}
+/* the guide */
+.w{max-width:1180px;margin:auto;padding:clamp(40px,6vw,84px) max(16px,3vw)}
+.w>h2{font-size:clamp(28px,4vw,46px);line-height:1.3;margin:0 0 10px}.w>p{max-width:44em;margin:0 0 30px}
+#days{background:#111;color:#fff}
+#days ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:26px;counter-reset:d}
+#days li{counter-increment:d;border-top:4px solid var(--y);padding-top:14px}#days li::before{content:counter(d);font-size:40px;line-height:1.2;font-weight:700;color:var(--y);display:block}#days b{font-size:20px;display:block}
+#g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 40px}
+#g article{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
+#g img{width:100%;height:auto;border-radius:18px;border:4px solid #111;aspect-ratio:390/800;object-fit:cover;object-position:top}
+#g h3{font-size:23px;line-height:1.4;margin:0 0 6px}#g ol{margin:0 0 12px;padding-inline-start:22px}#g li{margin-bottom:6px}
+#g button{background:#f2f2f2;border-radius:40px;min-height:46px;padding:0 20px;font-size:15px}
+#get{background:var(--y)}#get .r{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:22px}
+#get a.b{display:block;text-decoration:none;background:#111;color:#fff;border-radius:22px;padding:18px 24px;flex:1 1 250px;font-size:19px;line-height:1.5}#get a.b small{display:block;font-weight:500;font-size:15px;color:#ddd}
+#get p{font-size:15px;margin:0 0 6px}
+@media(max-width:820px){
+ #mid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px;padding-block:4px 0;text-align:center}
+ #say{display:contents}#say h2{font-size:clamp(23px,6.6vw,34px);margin:0}#say .n{margin:0;font-size:14px;line-height:1.5}
+ #hd{grid-row:1}#ph{grid-row:2;max-height:none}#cap{grid-row:3;font-size:17px;line-height:1.6;min-height:4.9em;margin:4px auto 0}
+ #bar{padding-top:2px}#bar #play{width:58px;height:58px}
+ #start{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:18px;text-align:center;padding-top:28px}#start>div{justify-self:center}#start .logo{justify-content:center}#start p{margin:0 auto 16px}#start h1{margin:8px 0}#start .pic{justify-self:center;height:100%;aspect-ratio:auto;width:min(68vw,300px)}
+ #g{grid-template-columns:minmax(0,1fr)}#g article{grid-template-columns:116px minmax(0,1fr);gap:16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section id="film" aria-label="عرض شرح التطبيق">
+  <div id="top"></div>
+  <div id="mid">
+    <div id="say"><div id="hd"><p class="n" id="nm"></p><h2 id="tt"></h2></div><p id="cap" aria-live="polite"></p></div>
+    <div id="ph"><div id="scr"><span id="tap"></span></div></div>
+  </div>
+  <div id="bar">
+    <button type="button" id="prev" aria-label="المشهد السابق"><svg viewBox="0 0 24 24"><path d="M16 6v12l-8.500-6zM6 6h2v12H6z" transform="matrix(-1 0 0 1 24 0)"/></svg></button>
+    <button type="button" id="play" aria-label="تشغيل أو إيقاف"><svg viewBox="0 0 24 24"><path id="pi" d=""/></svg></button>
+    <button type="button" id="next" aria-label="المشهد التالي"><svg viewBox="0 0 24 24"><path d="M16 6v12l-8.500-6zM6 6h2v12H6z"/></svg></button>
+    <button type="button" id="snd"><svg viewBox="0 0 24 24"><path id="si" d=""/></svg><span id="st"></span></button>
+  </div>
+  <div id="start">
+    <div><div class="logo"><img src="icon.png" alt="">كاشير ذكي</div>
+      <h1>محلك كله على موبايلك</h1>
+      <p>بيع بالكاميرا، وآجل، ومخزون، وأرباح. شوف التطبيق شغال خطوة بخطوة في 3 دقايق ونص.</p>
+      <button type="button" class="go" id="go"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>شغّل العرض</button>
+      <button type="button" class="q" id="mute">من غير صوت</button></div>
+    <div class="pic"><img src="img/home.webp" width="390" height="800" alt="الشاشة الرئيسية لتطبيق كاشير ذكي"></div>
+  </div>
+</section>
+<section id="days"><div class="w"><h2>تبدأ إزاي من أول يوم</h2><p>خمس خطوات وتبقى شغال، ومش لازم تدخّل كل البضاعة مرة واحدة.</p>
+<ol><li><b>نزّل التطبيق</b>على أي موبايل أندرويد من اللينك اللي في آخر الصفحة.</li><li><b>سجّل محلك</b>اسم المحل ونوع النشاط واسمك ورقم سري.</li><li><b>ضيف الأصناف</b>امسح الباركود واكتب السعر، أو صوّر فاتورة المورد.</li><li><b>ضيف العمال</b>كل عامل برقمه السري وصلاحياته.</li><li><b>ابدأ بيع</b>وفي آخر اليوم افتح التقارير وشوف كسبت كام.</li></ol></div></section>
+<section class="w"><h2>كل ميزة، وإزاي تستخدمها</h2><p>خطوات قصيرة ترجع لها في أي وقت. الصور من التطبيق نفسه، والأرقام اللي فيها بيانات تجريبية.</p><div id="g">
+<article id="g-home"><img loading="lazy" width="390" height="800" src="img/home.webp" alt="شاشة الشاشة الرئيسية في التطبيق"><div><h3>الشاشة الرئيسية</h3><ol><li>افتح التطبيق وادخل برقمك السري.</li><li>الدواير اللي فوق فيها أرقام النهارده.</li><li>دوس «المزيد» علشان تشوف باقي الأقسام.</li></ol><button type="button" data-go="home">شوفها في العرض</button></div></article>
+<article id="g-sell"><img loading="lazy" width="390" height="800" src="img/sell1.webp" alt="شاشة البيع بالباركود في التطبيق"><div><h3>البيع بالباركود</h3><ol><li>من الرئيسية دوس «بيع».</li><li>وجّه الكاميرا على باركود المنتج.</li><li>كرّر مع باقي الأصناف، وعدّل الكمية بـ + و −.</li></ol><button type="button" data-go="sell">شوفها في العرض</button></div></article>
+<article id="g-search"><img loading="lazy" width="390" height="800" src="img/search.webp" alt="شاشة البحث الذكي في التطبيق"><div><h3>البحث الذكي</h3><ol><li>في شاشة البيع اكتب اسم الصنف أو آخر 4 أرقام من الباركود.</li><li>دوس على الصنف علشان ينزل في الفاتورة.</li><li>الأصناف الأكثر طلباً موجودة جاهزة تحت خانة البحث.</li></ol><button type="button" data-go="search">شوفها في العرض</button></div></article>
+<article id="g-weight"><img loading="lazy" width="390" height="800" src="img/weight.webp" alt="شاشة البيع بالوزن في التطبيق"><div><h3>البيع بالوزن</h3><ol><li>اختار الصنف اللي بيتباع بالكيلو.</li><li>دوس تمن أو ربع أو نص، أو اكتب الوزن اللي على الميزان.</li><li>لو الزبون طالب بمبلغ، دوس «بالفلوس» واكتب المبلغ.</li></ol><button type="button" data-go="weight">شوفها في العرض</button></div></article>
+<article id="g-pay"><img loading="lazy" width="390" height="800" src="img/pay.webp" alt="شاشة الدفع والإيصال في التطبيق"><div><h3>الدفع والإيصال</h3><ol><li>دوس «دفع» من تحت الفاتورة.</li><li>اختار طريقة الدفع، واكتب خصم لو فيه.</li><li>دوس «تأكيد»، وابعت الإيصال واتساب لو العميل عايزه.</li></ol><button type="button" data-go="pay">شوفها في العرض</button></div></article>
+<article id="g-credit"><img loading="lazy" width="390" height="800" src="img/customer.webp" alt="شاشة الآجل والتحصيل في التطبيق"><div><h3>الآجل والتحصيل</h3><ol><li>وقت الدفع اختار العميل ودوس «آجل / جزئي».</li><li>لما يدفع، افتح حسابه ودوس «تحصيل».</li><li>للتذكير دوس علامة واتساب فوق، ولكل عميل تقدر تحط حد للآجل.</li></ol><button type="button" data-go="credit">شوفها في العرض</button></div></article>
+<article id="g-receive"><img loading="lazy" width="390" height="800" src="img/receive.webp" alt="شاشة استلام البضاعة في التطبيق"><div><h3>استلام البضاعة</h3><ol><li>من الرئيسية دوس «استلام بضاعة».</li><li>امسح الأصناف وعدّل الكمية والتكلفة وتاريخ الصلاحية.</li><li>دوس «حفظ» واختار المورد واللي اتدفع له.</li></ol><button type="button" data-go="receive">شوفها في العرض</button></div></article>
+<article id="g-invoice"><img loading="lazy" width="390" height="800" src="img/invoice.webp" alt="شاشة تصوير فاتورة المورد في التطبيق"><div><h3>تصوير فاتورة المورد</h3><ol><li>من «المزيد» دوس «قراءة فاتورة»، وبعدين «صوّر الفاتورة».</li><li>راجع كل سطر، وصلّح أي حاجة اتقرت غلط.</li><li>دوس «متابعة للاستلام». القراءة بالصورة متاحة في تطبيق أندرويد.</li></ol><button type="button" data-go="invoice">شوفها في العرض</button></div></article>
+<article id="g-stock"><img loading="lazy" width="390" height="800" src="img/items.webp" alt="شاشة المخزون في التطبيق"><div><h3>المخزون</h3><ol><li>افتح «المخزون» من تحت.</li><li>دوس «صنف جديد» وامسح الباركود. فيه دليل جاهز بأكتر من 6,400 منتج.</li><li>دوس «ناقص» أو «قرب الانتهاء» علشان تعرف تطلب إيه.</li></ol><button type="button" data-go="stock">شوفها في العرض</button></div></article>
+<article id="g-count"><img loading="lazy" width="390" height="800" src="img/count.webp" alt="شاشة الجرد في التطبيق"><div><h3>الجرد</h3><ol><li>من «المزيد» دوس «جرد» وابدأ عدّ.</li><li>امسح كل صنف واكتب العدد اللي على الرف.</li><li>المالك يراجع الفروق ويدوس «اعتماد الجرد».</li></ol><button type="button" data-go="count">شوفها في العرض</button></div></article>
+<article id="g-cash"><img loading="lazy" width="390" height="800" src="img/returns.webp" alt="شاشة المرتجع والمصروفات في التطبيق"><div><h3>المرتجع والمصروفات</h3><ol><li>للمرتجع: «المزيد» ← «مرتجع بيع»، واختار الفاتورة.</li><li>للمصروف: «مصروفات وخزينة» ← «مصروف».</li><li>اكتب المبلغ والنوع، وهيتخصم من الربح لوحده.</li></ol><button type="button" data-go="cash">شوفها في العرض</button></div></article>
+<article id="g-staff"><img loading="lazy" width="390" height="800" src="img/shifts.webp" alt="شاشة العمال والورديات في التطبيق"><div><h3>العمال والورديات</h3><ol><li>«الإعدادات والعمال» ← «إضافة عامل»، واختار دوره.</li><li>العامل يستلم الدرج أول الوردية ويقفله في الآخر.</li><li>الكاشير ما يقدرش يغيّر سعر، والخصم ليه حد إنت بتحدده.</li></ol><button type="button" data-go="staff">شوفها في العرض</button></div></article>
+<article id="g-reports"><img loading="lazy" width="390" height="800" src="img/an1.webp" alt="شاشة التقارير والتحليلات في التطبيق"><div><h3>التقارير والتحليلات</h3><ol><li>افتح «التقارير» من تحت.</li><li>اختار الفترة: اليوم، أو الشهر، أو تاريخ معين.</li><li>ادخل «تحليلات» للنصايح، والأصناف الراكدة، واللي لازم تطلبه.</li></ol><button type="button" data-go="reports">شوفها في العرض</button></div></article>
+<article id="g-branches"><img loading="lazy" width="390" height="800" src="img/branches.webp" alt="شاشة الفروع في التطبيق"><div><h3>الفروع</h3><ol><li>«الإعدادات» ← «الفروع» ← «اربط فرع».</li><li>هيطلع لك كود. اكتبه على موبايل الفرع التاني.</li><li>أرقام الفروع بتتحدث لما يكون فيه إنترنت.</li></ol><button type="button" data-go="branches">شوفها في العرض</button></div></article>
+<article id="g-safe"><img loading="lazy" width="390" height="800" src="img/sell1.webp" alt="شاشة الأمان والنسخ الاحتياطي في التطبيق"><div><h3>الأمان والنسخ الاحتياطي</h3><ol><li>من «الإعدادات» حط كلمة سر للنسخة السحابية واحتفظ بيها.</li><li>النسخة بتترفع كل يوم لوحدها لما يكون فيه إنترنت.</li><li>على الموبايل الجديد فعّل كودك واسترجع النسخة بكلمة السر.</li></ol><button type="button" data-go="safe">شوفها في العرض</button></div></article>
+</div></section>
+<section id="get"><div class="w"><h2>جرّبه بنفسك</h2><p>النسخة التجريبية فيها سوبر ماركت جاهز ببضاعة ومبيعات وعملاء، فتقدر تجرّب كل حاجة من غير ما تكتب صنف واحد.</p>
+<div class="r"><a class="b" href="https://github.com/engmhussin-sys/smart-pos-app/releases/latest/download/smart-pos-demo.apk">تجربة بمحل جاهز<small>أندرويد</small></a>
+<a class="b" href="https://engmhussin-sys.github.io/smart-pos-app/">تجربة من المتصفح<small>آيفون أو أي جهاز، من غير تنزيل</small></a>
+<a class="b" href="https://github.com/engmhussin-sys/smart-pos-app/releases/latest/download/smart-pos.apk">التطبيق لمحلك إنت<small>أندرويد، 14 يوم ببلاش</small></a></div>
+<p>لو الموبايل سألك عن التثبيت من المتصفح، وافق علشان التطبيق ينزل.</p></div></section>
+<script>
+{
+const S=[{"id":"intro","name":"المقدمة","bg":"#FFFC00","title":"محلك كله على موبايلك","steps":[{"t":"أهلاً بيك في كاشير ذكي. تطبيق بيخلّي موبايلك كاشير ومخزن ودفتر حسابات.","img":"home"},{"t":"من غير أجهزة غالية، وبيشتغل حتى لو النت قاطع.","img":"more"}],"fg":"#111"},{"id":"home","name":"الشاشة الرئيسية","bg":"#FFFFFF","title":"يومك كله من أول نظرة","steps":[{"t":"أول ما تفتح، بتشوف مبيعات النهارده وعدد الفواتير والآجل وصافي الربح.","img":"home","tap":[195,200]},{"t":"وتحتهم أكتر تلات حاجات بتعملهم طول اليوم: بيع، وتحصيل، واستلام بضاعة.","img":"home","tap":[195,333]}],"fg":"#111"},{"id":"sell","name":"البيع بالباركود","bg":"#9B55A0","title":"وجّه الكاميرا، والصنف ينزل لوحده","steps":[{"t":"دوس بيع، ووجّه الكاميرا على الباركود.","img":"home","tap":[195,333]},{"t":"الصنف بينزل في الفاتورة بسعره على طول، من غير جهاز قارئ باركود.","img":"sell1","tap":[195,170]},{"t":"وتقدر تزوّد الكمية أو تقلّلها بدوسة واحدة.","img":"sell1","tap":[104,441]}],"fg":"#fff"},{"id":"search","name":"البحث الذكي","bg":"#0EADFF","title":"اكتب أي حاجة، وهو يفهمك","steps":[{"t":"مفيش باركود؟ اكتب جزء من الاسم وهيطلعلك فوراً، حتى لو فيه غلطة إملائية.","img":"search","tap":[223,135]},{"t":"ومع الوقت بيتعلم الأصناف اللي بتبيعها أكتر، ويطلّعها لك في الأول.","img":"search","tap":[353,205]}],"fg":"#111"},{"id":"weight","name":"البيع بالوزن","bg":"#FF8A00","title":"تمن وربع ونص، أو بالفلوس","steps":[{"t":"بتبيع جبنة ولانشون بالوزن؟ اختار الصنف، وبعدين تمن أو ربع أو نص أو كيلو.","img":"weight","tap":[240,530]},{"t":"السعر بيتحسب لوحده. ولو الزبون قال لك هات بعشرين جنيه، اختار بالفلوس.","img":"weight2","tap":[104,465]}],"fg":"#111"},{"id":"pay","name":"الدفع والإيصال","bg":"#111111","title":"دفع في ثواني، وإيصال على واتساب","steps":[{"t":"راجع الفاتورة ودوس دفع.","img":"cart","tap":[98,755]},{"t":"اختار كاش أو فيزا أو محفظة. اكتب الزبون دفع كام، والتطبيق يقول لك الباقي.","img":"pay","tap":[195,759]},{"t":"والإيصال جاهز، تبعته للعميل على واتساب بدوسة.","img":"receipt","tap":[284,677]}],"fg":"#fff"},{"id":"credit","name":"الآجل والتحصيل","bg":"#F23C57","title":"انسى كشكول الديون","steps":[{"t":"كل عميل عليه كام، متسجل قدامك ومترتب من الأكبر للأصغر.","img":"customers","tap":[195,270]},{"t":"افتح أي عميل تلاقي كشف حسابه بالتاريخ والساعة.","img":"customer","tap":[195,300]},{"t":"سجّل التحصيل بدوسة، أو ابعت له تذكير مؤدب على واتساب.","img":"customer","tap":[289,765]}],"fg":"#fff"},{"id":"receive","name":"استلام البضاعة","bg":"#00B8A9","title":"البضاعة تدخل، والمخزون يزيد لوحده","steps":[{"t":"لما المورد ييجي، امسح الأصناف واكتب الكمية وسعر الشرا.","img":"receive","tap":[195,170]},{"t":"المخزون بيزيد، والتكلفة بتتحدث، وحساب المورد بيتسجل.","img":"suppliers","tap":[195,285]}],"fg":"#111"},{"id":"invoice","name":"تصوير فاتورة المورد","bg":"#0EADFF","title":"صوّر الفاتورة بدل ما تكتبها","steps":[{"t":"فاتورة المورد طويلة؟ صوّرها بالموبايل.","img":"import","tap":[195,303]},{"t":"التطبيق بيقرا الأصناف والكميات والأسعار من الصورة، ومن غير إنترنت.","img":"sample_invoice","paper":true},{"t":"راجعها بعينك، وبعدين سجّلها كلها مرة واحدة.","img":"invoice","tap":[195,763]}],"fg":"#111"},{"id":"stock","name":"المخزون","bg":"#00C46A","title":"عارف عندك إيه، وفاضل قد إيه","steps":[{"t":"كل صنف قدامه الكمية والتكلفة والربح وتاريخ الصلاحية.","img":"items","tap":[195,210]},{"t":"والتطبيق بينبهك للناقص وللي قرب ينتهي، قبل ما تخسر.","img":"items","tap":[250,130]}],"fg":"#111"},{"id":"count","name":"الجرد","bg":"#FF8A00","title":"جرد من غير ما تقفل المحل","steps":[{"t":"العامل يعدّ الرفوف ويسجّل اللي لقاه.","img":"count","tap":[195,245]},{"t":"وإنت تشوف العجز والزيادة بالجنيه. ومفيش حاجة بتتعدل غير بموافقتك.","img":"count","tap":[195,763]}],"fg":"#111"},{"id":"cash","name":"المرتجع والمصروفات","bg":"#9B55A0","title":"كل جنيه داخل أو خارج متسجل","steps":[{"t":"المرتجع بيتعمل من فاتورته الأصلية، فمحدش يرجّع حاجة ما اتباعتش.","img":"returns","tap":[195,180]},{"t":"والإيجار والنثريات ومسحوباتك ليهم مكانهم، علشان الربح يطلع صح.","img":"cash","tap":[280,130]}],"fg":"#fff"},{"id":"staff","name":"العمال والورديات","bg":"#111111","title":"كل عامل برقمه، وكل وردية بحسابها","steps":[{"t":"لكل عامل رقم سري وصلاحيات: كاشير، أو أمين مخزن.","img":"settings","tap":[195,705]},{"t":"في آخر الوردية بتعرف الدرج مظبوط ولا فيه عجز.","img":"shifts","tap":[40,390]},{"t":"وتقارن شغل كل عامل: باع كام، وكسّبك كام.","img":"workers","tap":[195,330]}],"fg":"#fff"},{"id":"reports","name":"التقارير والتحليلات","bg":"#FFFC00","title":"كسبت كام؟ الإجابة في ثانية","steps":[{"t":"المبيعات وصافي الربح، لليوم أو الشهر أو السنة.","img":"rep1","tap":[195,310]},{"t":"والتحليلات بتقول لك محتاج تعمل إيه: صنف هيخلص، وعميل اتأخر في الدفع.","img":"an1","tap":[195,560]},{"t":"وتعرف أوقات الزحمة، وأكتر الأصناف اللي بتكسّبك.","img":"an3","tap":[195,600]}],"fg":"#111"},{"id":"branches","name":"الفروع","bg":"#0EADFF","title":"أكتر من محل؟ تابعهم من مكانك","steps":[{"t":"كل فرع بحساباته لوحده، وإنت شايفهم كلهم في شاشة واحدة.","img":"branches","tap":[195,285]},{"t":"مبيعات كل فرع وربحه والآجل اللي برّه، وإنت قاعد في بيتك.","img":"branches","tap":[195,155]}],"fg":"#111"},{"id":"safe","name":"الأمان والنسخ الاحتياطي","bg":"#00C46A","title":"بياناتك ملكك، ومحفوظة","steps":[{"t":"البيع والمخزون والحسابات شغالين على موبايلك من غير إنترنت.","img":"sell1"},{"t":"وللمشتركين نسخة كل يوم على السحابة، مقفولة بكلمة سر معاك إنت بس. موبايلك ضاع؟ رجّع شغلك على موبايل جديد.","img":"home"}],"fg":"#111"},{"id":"end","name":"ابدأ دلوقتي","bg":"#FFFC00","title":"جرّبه النهارده","steps":[{"t":"جرّب كاشير ذكي 14 يوم ببلاش على محلك.","img":"home"},{"t":"اللينكات تحت العرض، ومعاها شرح كل خطوة بالصور. بالتوفيق!","img":"home"}],"fg":"#111"}],$=i=>document.getElementById(i),film=$('film'),scr=$('scr'),tap=$('tap');
+let s=0,k=0,on=false,sound=true,began=false,tok=0,timer=0,raf=0;
+const tts='speechSynthesis' in window?speechSynthesis:null;
+const voice=()=>{if(!tts)return null;const v=tts.getVoices().filter(x=>/^ar/i.test(x.lang));return v.find(x=>/EG/i.test(x.lang))||v[0]||null};
+const P={play:'M7 4v16l13-8z',pause:'M6 5h4v14H6zM14 5h4v14h-4z',on:'M3 9v6h4l5 5V4L7 9zM15 8c2 2 2 6 0 8zM17 5c4 3 4 11 0 14l1 1c5-4 5-12 0-16z',off:'M3 9v6h4l5 5V4L7 9zM15 9l6 6-1 1-6-6zM20 8l1 1-6 6-1-1z'};
+S.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.title=x.name;b.setAttribute('aria-label',x.name);b.innerHTML='<i><b></b></i>';b.onclick=()=>jump(i);$('top').append(b)});
+const fills=[...document.querySelectorAll('#top b')],imgs={};
+const pic=n=>{if(!imgs[n.img]){const e=new Image();e.alt='';e.src='img/'+n.img+'.webp';if(n.paper)e.className='paper';scr.insertBefore(e,tap);imgs[n.img]=e}return imgs[n.img]};
+const pop=e=>{e.classList.remove('in');void e.offsetWidth;e.classList.add('in')};
+function ui(){$('pi').setAttribute('d',on?P.pause:P.play);const has=!!voice();$('si').setAttribute('d',sound&&has?P.on:P.off);$('snd').hidden=!has;$('st').textContent=sound?'الصوت شغال':'الصوت مقفول'}
+function show(fresh){
+  const x=S[s],n=x.steps[k];
+  film.style.setProperty('--bg',x.bg);film.style.setProperty('--fg',x.fg);
+  if(fresh){$('nm').textContent=x.name;$('tt').textContent=x.title;pop($('hd'))}
+  $('cap').textContent=n.t;pop($('cap'));
+  const e=pic(n);for(const i in imgs)imgs[i].classList.toggle('on',imgs[i]===e);
+  if(n.tap){tap.style.left=n.tap[0]/3.9+'%';tap.style.top=n.tap[1]/8+'%'}tap.classList.toggle('on',!!n.tap);
+  const nx=x.steps[k+1]||(S[s+1]||S[0]).steps[0];pic(nx);
+  fills.forEach((f,i)=>f.style.width=i<s?'100%':i>s?'0':100*k/x.steps.length+'%');
+}
+function stop(){tok++;clearTimeout(timer);cancelAnimationFrame(raf);if(tts)tts.cancel()}
+function run(){
+  stop();const me=tok,x=S[s],n=x.steps[k],est=1500+n.t.length*68,v=sound&&voice(),t0=performance.now();
+  const go=()=>{if(me!==tok)return;adv()};
+  const tick=()=>{if(me!==tok)return;fills[s].style.width=100*(k+Math.min(1,(performance.now()-t0)/est))/x.steps.length+'%';raf=requestAnimationFrame(tick)};tick();
+  if(v){const u=new SpeechSynthesisUtterance(n.t);u.voice=v;u.lang=v.lang;window._u=u;
+    u.onend=()=>{if(me===tok){clearTimeout(timer);timer=setTimeout(go,450)}};
+    u.onerror=()=>{if(me===tok){clearTimeout(timer);timer=setTimeout(go,Math.max(0,est-(performance.now()-t0)))}};
+    setTimeout(()=>{if(me===tok)tts.speak(u)},60);timer=setTimeout(go,est*2.4)}
+  else timer=setTimeout(go,est);
+}
+function adv(){if(k+1<S[s].steps.length){k++;show(false);run()}else if(s+1<S.length){s++;k=0;show(true);run()}else{fills[s].style.width='100%';on=false;stop();ui()}}
+function set(p){on=p;ui();if(p)run();else stop()}
+function jump(i){began=true;$('start').hidden=true;s=Math.max(0,Math.min(S.length-1,i));k=0;show(true);set(true)}
+function begin(a){sound=a;jump(0)}
+$('go').onclick=()=>begin(true);$('mute').onclick=()=>begin(false);
+$('play').onclick=()=>{if(!on&&s===S.length-1&&k===S[s].steps.length-1)jump(0);else set(!on)};
+$('next').onclick=()=>jump(s+1);$('prev').onclick=()=>jump(s-1);
+$('snd').onclick=()=>{sound=!sound;ui();if(on)run()};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{film.scrollIntoView();jump(S.findIndex(x=>x.id===b.dataset.go))});
+document.addEventListener('keydown',e=>{if(!began||e.target.closest('button,a'))return;if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowLeft')jump(s+1);if(e.key==='ArrowRight')jump(s-1)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)set(false)});
+const seen=new IntersectionObserver(([e])=>{if(!e.isIntersecting&&on)set(false)},{threshold:.15});seen.observe(film);
+if(tts){tts.getVoices();tts.onvoiceschanged=ui}
+show(true);ui();
+}
+</script>
+</body>
+</html>
